@@ -48,6 +48,33 @@ An Electron or Tauri wrapper remains an option if the browser-only approach beco
 - CRA T1135 form page: https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1135.html
 - CRA T1135 questions and answers: https://www.canada.ca/en/revenue-agency/services/tax/international-non-residents/information-been-moved/foreign-reporting/questions-answers-about-form-t1135.html
 
+## Development
+
+Install dependencies and run the local SvelteKit app:
+
+```sh
+npm install
+npm run dev
+```
+
+Run checks:
+
+```sh
+npm run check
+npm run lint
+npm run test:unit -- --run
+npm run test:e2e
+npm run build
+```
+
+The scaffold uses SvelteKit with the static adapter, TypeScript, ESLint, Prettier, Vitest, and Playwright.
+
+E2E tests follow the project methodology in [E2E_GUIDE.md](./E2E_GUIDE.md). Intentional visual changes should be captured with:
+
+```sh
+npm run test:e2e:update-snapshots
+```
+
 ## Implementation Principles
 
 - Keep every calculation explainable and traceable back to source documents.
@@ -70,20 +97,18 @@ An Electron or Tauri wrapper remains an option if the browser-only approach beco
 
 ## Repository Layout
 
-The eventual source tree should look roughly like this:
+The source tree starts with:
 
 ```text
 src/
   lib/
-    imports/        # PDF and CSV parsers
+    imports/        # PDF and CSV parser adapters
     tax/            # normalized tax facts, calculations, line mappings
     forms/          # CRA PDF template metadata and fill adapters
     storage/        # local project save/load
     validation/     # consistency checks and warnings
   routes/           # SvelteKit app routes
 tax-years/
-  2015/
-  ...
   2025/
 fixtures/
   README.md         # describes private fixture handling; real documents stay ignored

@@ -1,0 +1,20 @@
+{
+	"taxYear": 2025,
+	"retrievedOn": "2026-06-05",
+	"forms": [
+		{
+			"id": "t1-general",
+			"label": "T1 General, province-specific package",
+			"sourceUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package.html",
+			"templateStatus": "not-downloaded",
+			"fieldMapStatus": "not-started"
+		},
+		{
+			"id": "t1135",
+			"label": "Foreign Income Verification Statement",
+			"sourceUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/forms/t1135.html",
+			"templateStatus": "not-downloaded",
+			"fieldMapStatus": "not-started"
+		}
+	]
+}
