@@ -1,0 +1,16 @@
+{
+	"taxYear": 2025,
+	"status": "placeholder",
+	"lineGroups": [
+		{
+			"id": "investment-income",
+			"label": "Investment income lines",
+			"implementationStatus": "not-started"
+		},
+		{
+			"id": "capital-gains",
+			"label": "Capital gains and losses",
+			"implementationStatus": "not-started"
+		}
+	]
+}

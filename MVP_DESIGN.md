@@ -74,12 +74,12 @@ Every derived value should retain provenance:
 
 ```ts
 type Provenance = {
-  sourceFileId: string;
-  sourceKind: "pdf" | "csv" | "manual" | "derived";
-  parserId?: string;
-  page?: number;
-  row?: number;
-  rawText?: string;
+	sourceFileId: string;
+	sourceKind: 'pdf' | 'csv' | 'manual' | 'derived';
+	parserId?: string;
+	page?: number;
+	row?: number;
+	rawText?: string;
 };
 ```
 
@@ -89,10 +89,10 @@ Use a small adapter interface:
 
 ```ts
 type ImportAdapter = {
-  id: string;
-  label: string;
-  detect(file: ParsedLocalFile): Promise<number>;
-  parse(file: ParsedLocalFile, context: ImportContext): Promise<ImportResult>;
+	id: string;
+	label: string;
+	detect(file: ParsedLocalFile): Promise<number>;
+	parse(file: ParsedLocalFile, context: ImportContext): Promise<ImportResult>;
 };
 ```
 
