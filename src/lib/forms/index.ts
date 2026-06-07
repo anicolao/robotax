@@ -5,3 +5,5 @@ export type PdfFormTemplate = {
 	sourceUrl: string;
 	fieldMap: Record<string, string>;
 };
+
+export * from './t1-smoke';

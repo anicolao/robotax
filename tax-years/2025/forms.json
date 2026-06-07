@@ -6,8 +6,10 @@
 			"id": "t1-general",
 			"label": "T1 General, province-specific package",
 			"sourceUrl": "https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package.html",
+			"smokeTemplateUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-fill-25e.pdf",
+			"fillableTemplateUrl": "https://www.canada.ca/content/dam/cra-arc/formspubs/pbg/5006-r/5006-r-fill-25e.pdf",
 			"templateStatus": "not-downloaded",
-			"fieldMapStatus": "not-started"
+			"fieldMapStatus": "xfa-datasets-smoke"
 		},
 		{
 			"id": "t1135",

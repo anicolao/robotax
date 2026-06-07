@@ -53,6 +53,7 @@ An Electron or Tauri wrapper remains an option if the browser-only approach beco
 Install dependencies and run the local SvelteKit app:
 
 ```sh
+nix develop
 npm install
 npm run dev
 ```
@@ -68,6 +69,8 @@ npm run build
 ```
 
 The scaffold uses SvelteKit with the static adapter, TypeScript, ESLint, Prettier, Vitest, and Playwright.
+
+The Nix development shell provides Node 24 plus PDF inspection tools (`qpdf` and `poppler-utils`) used to validate CRA fillable PDF smoke tests.
 
 E2E tests follow the project methodology in [E2E_GUIDE.md](./E2E_GUIDE.md). Intentional visual changes should be captured with:
 
@@ -89,7 +92,7 @@ npm run test:e2e:update-snapshots
 - SvelteKit with static adapter for the UI.
 - TypeScript for all tax models and calculations.
 - pdf.js for browser-side PDF text extraction.
-- pdf-lib for filling and saving PDF forms.
+- qpdf-run and pdf-lib for browser-side CRA fillable PDF smoke tests.
 - Papa Parse or a similar CSV parser for brokerage files.
 - Zod or Valibot for schema validation of imported facts and tax-year configs.
 - Vitest for unit and golden-master tests.
