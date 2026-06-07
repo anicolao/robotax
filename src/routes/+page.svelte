@@ -1,7 +1,18 @@
 <script lang="ts">
+	import {
+		createDummyT1Pdf,
+		downloadPdfBytes,
+		T1_SMOKE_OUTPUT_FILENAME,
+		T1_SMOKE_TEMPLATE
+	} from '$lib/forms';
 	import { getLatestSupportedTaxYear, supportedTaxYears } from '$lib/tax/year';
 
 	const latestTaxYear = getLatestSupportedTaxYear();
+	let isGeneratingT1 = $state(false);
+	let t1GenerationError = $state<string | null>(null);
+	let t1GenerationStatus = $state(
+		'Ready to generate a dummy Ontario T1 PDF from the CRA fillable template.'
+	);
 
 	const workflowSteps = [
 		{
@@ -22,6 +33,23 @@
 			detail: 'Compare results against historical filed returns and export pre-filled CRA PDFs.'
 		}
 	];
+
+	async function generateDummyT1() {
+		isGeneratingT1 = true;
+		t1GenerationError = null;
+		t1GenerationStatus = 'Fetching CRA fillable template and applying dummy form values...';
+
+		try {
+			const pdfBytes = await createDummyT1Pdf();
+			downloadPdfBytes(pdfBytes);
+			t1GenerationStatus = `Downloaded ${T1_SMOKE_OUTPUT_FILENAME}.`;
+		} catch (error) {
+			t1GenerationError = error instanceof Error ? error.message : 'Unable to generate T1 PDF.';
+			t1GenerationStatus = 'PDF generation failed.';
+		} finally {
+			isGeneratingT1 = false;
+		}
+	}
 </script>
 
 <svelte:head>
@@ -64,6 +92,31 @@
 				<p>{step.detail}</p>
 			</article>
 		{/each}
+	</section>
+
+	<section class="smoke-test" aria-labelledby="smoke-title">
+		<div>
+			<p class="eyebrow">PDF smoke test</p>
+			<h2 id="smoke-title">Generate a dummy Ontario T1</h2>
+			<p>
+				Fetch the real 2025 CRA 5006-R Ontario T1 General fillable PDF and write deterministic dummy
+				values into editable AcroForm fields. The generated PDF is only a technical smoke test.
+			</p>
+			<a
+				href="https://www.canada.ca/en/revenue-agency/services/forms-publications/tax-packages-years/general-income-tax-benefit-package/ontario/5006-r.html"
+				rel="noreferrer"
+				target="_blank"
+			>
+				CRA source: {T1_SMOKE_TEMPLATE.formLabel}
+			</a>
+		</div>
+
+		<div class="smoke-actions">
+			<button type="button" disabled={isGeneratingT1} onclick={generateDummyT1}>
+				{isGeneratingT1 ? 'Generating...' : 'Download dummy Ontario T1 PDF'}
+			</button>
+			<p class:error={t1GenerationError}>{t1GenerationError ?? t1GenerationStatus}</p>
+		</div>
 	</section>
 </main>
 
@@ -152,6 +205,70 @@
 		padding-top: 32px;
 	}
 
+	.smoke-test {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(260px, 360px);
+		gap: 24px;
+		align-items: start;
+		margin-top: 32px;
+		padding: 26px;
+		border: 1px solid #c9cec6;
+		border-radius: 8px;
+		background: #ffffff;
+	}
+
+	.smoke-test h2 {
+		margin: 8px 0 10px;
+		font-size: 1.45rem;
+	}
+
+	.smoke-test p {
+		max-width: 720px;
+		margin: 0;
+		color: #39413c;
+		line-height: 1.6;
+	}
+
+	.smoke-test a {
+		display: inline-block;
+		margin-top: 14px;
+		color: #155c3a;
+		font-weight: 700;
+		text-decoration-thickness: 2px;
+		text-underline-offset: 3px;
+	}
+
+	.smoke-actions {
+		display: grid;
+		gap: 14px;
+	}
+
+	button {
+		min-height: 44px;
+		padding: 0 18px;
+		border: 0;
+		border-radius: 8px;
+		background: #164f34;
+		color: #ffffff;
+		font: inherit;
+		font-weight: 800;
+		cursor: pointer;
+	}
+
+	button:disabled {
+		background: #8c968f;
+		cursor: wait;
+	}
+
+	.smoke-actions p {
+		font-size: 0.95rem;
+	}
+
+	.smoke-actions .error {
+		color: #9f1d1d;
+		font-weight: 700;
+	}
+
 	.step {
 		min-height: 220px;
 		padding: 18px;
@@ -189,7 +306,8 @@
 		}
 
 		.intro,
-		.workspace {
+		.workspace,
+		.smoke-test {
 			grid-template-columns: 1fr;
 		}
 

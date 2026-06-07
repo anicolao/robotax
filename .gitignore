@@ -21,6 +21,9 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Local caches
+.cache/
 # Playwright
 test-results
 playwright-report

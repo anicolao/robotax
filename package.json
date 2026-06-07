@@ -36,5 +36,9 @@
 		"typescript-eslint": "^8.58.1",
 		"vite": "^8.0.7",
 		"vitest": "^4.1.3"
+	},
+	"dependencies": {
+		"pdf-lib": "^1.17.1",
+		"qpdf-run": "^0.2.1"
 	}
 }
